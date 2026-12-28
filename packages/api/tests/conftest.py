@@ -20,10 +20,18 @@ os.environ["S3_BUCKET_NAME"] = "bugspark-uploads"
 os.environ["ENABLE_GOOGLE_AUTH"] = "false"
 os.environ["GOOGLE_CLIENT_ID"] = ""
 os.environ["GOOGLE_CLIENT_SECRET"] = ""
+# Blank out keys exported in the shell so tests never reach live services
+os.environ["ANTHROPIC_API_KEY"] = ""
+os.environ["RESEND_API_KEY"] = ""
+os.environ["SENTRY_DSN"] = ""
+os.environ["STRIPE_SECRET_KEY"] = ""
+
+from app.config import Settings, get_settings  # noqa: E402
+
+# Never read the developer's .env, which holds real credentials
+Settings.model_config["env_file"] = None
 
 # Clear settings cache so test env vars take effect
-from app.config import get_settings
-
 get_settings.cache_clear()
 
 from app.database import Base  # noqa: E402

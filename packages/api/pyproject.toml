@@ -22,8 +22,8 @@ dependencies = [
     "cryptography>=42.0.0",
     "resend>=2.0.0",
     "google-auth>=2.29.0",
-    "sentry-sdk[fastapi]>=2.0.0",
-    "stripe>=8.0.0",
+    "sentry-sdk[fastapi]>=2.0.0,<3",
+    "stripe>=8.0.0,<15",
 ]
 
 [project.optional-dependencies]

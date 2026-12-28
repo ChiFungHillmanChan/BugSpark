@@ -46,6 +46,8 @@ filterwarnings = [
     "error",
     # httpx per-request cookies deprecation – will be resolved when httpx drops the API
     "ignore:Setting per-request cookies=:DeprecationWarning:httpx",
+    # slowapi still calls asyncio.iscoroutinefunction, deprecated until Python 3.16 removes it
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:slowapi.extension",
 ]
 
 [build-system]

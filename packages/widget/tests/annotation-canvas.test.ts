@@ -96,7 +96,7 @@ describe('AnnotationCanvas', () => {
     textInputHandler = vi.fn();
 
     // Mock Image loading
-    vi.spyOn(globalThis, 'Image').mockImplementation(() => {
+    vi.spyOn(globalThis, 'Image').mockImplementation(function () {
       const img = { src: '', onload: null as (() => void) | null } as unknown as HTMLImageElement;
       setTimeout(() => {
         if (img.onload) img.onload();

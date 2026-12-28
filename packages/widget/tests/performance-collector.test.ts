@@ -7,7 +7,7 @@ describe('PerformanceCollector', () => {
   beforeEach(() => {
     mockObservers = [];
 
-    const MockPerformanceObserver = vi.fn((callback: PerformanceObserverCallback) => {
+    const MockPerformanceObserver = vi.fn(function (callback: PerformanceObserverCallback) {
       const observer = {
         callback,
         observe: vi.fn(),
@@ -84,11 +84,13 @@ describe('PerformanceCollector', () => {
 
   describe('feature detection', () => {
     it('skips LCP observer when not supported', () => {
-      const LimitedObserver = vi.fn(() => ({
-        observe: vi.fn(),
-        disconnect: vi.fn(),
-        takeRecords: vi.fn(() => []),
-      }));
+      const LimitedObserver = vi.fn(function () {
+        return {
+          observe: vi.fn(),
+          disconnect: vi.fn(),
+          takeRecords: vi.fn(() => []),
+        };
+      });
       Object.defineProperty(LimitedObserver, 'supportedEntryTypes', {
         get: () => ['layout-shift'],
       });
